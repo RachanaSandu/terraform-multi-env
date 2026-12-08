@@ -4,6 +4,20 @@ resource "aws_instance" "roboshop" {
   instance_type          = var.instance_type
   vpc_security_group_ids = [aws_security_group.allow_all.id]
 
+#tfvars provides different variable values for each environment. 
+#while runing use these commands :
+# terraform init --help
+# terraform init -backend-config=dev/backend.tf
+# terraform plan -var-file=dev/dev.tfvars
+# terraform apply -var-file=dev/dev.tfvars -auto-approve
+# terraform destroy -var-file=dev/dev.tfvars -auto-approve
+
+# if you want to go another environment like prod you should use this reconfigure command , if you wnat to pointing for prod environmentuse this command. 
+# terraform init -reconfigure -backend=config=prod/backend.tf 
+# terraform plan -var-file=prod/prod.tfvars
+# terraform apply -var-file=prod/prod.tfvars -auto-approve
+# terraform destroy -var-file=prod/prod.tfvars -auto-approve
+
   tags = merge(
     var.common_tags,
     {

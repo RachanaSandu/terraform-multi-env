@@ -47,11 +47,9 @@ variable "instance_type" {
 
 }
 
-/* variable "instance_type" {
-  default = {
-    dev = "t3.micro"
-    prod = "t3.small"
-  }
-} */
+
+
+# ADVANTAGES: easily uses different variable values for different environments.
+# DISADVANTAGES: requires maintaining separate variable files. 
 
 
