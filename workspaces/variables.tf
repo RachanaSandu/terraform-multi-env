@@ -41,10 +41,10 @@ variable "ami_id" {
 
 variable "instance_type" {
   default = {
-    dev = "t3.micro"
+    dev  = "t3.micro"
     prod = "t3.small"
   }
-} 
+}
 
 
 # ADVANTAGES: creates separate environments using same terraform code. 
